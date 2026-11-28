@@ -11,7 +11,7 @@ Author: Raja Wardet Wahaj (Wolf)
 
 ## About This Repository
 
-This repository documents my practical work in the DFCS Bootcamp (Atomcamp, Cohort 2). It is a structured record of labs, scripts, research and evidence, covering cybersecurity fundamentals, malware research, Linux administration, network scanning, vulnerability assessment/penetration testing, client-side attacks and privilege escalation, web reconnaissance and web app pentesting, file upload exploitation, and Python programming.
+This repository documents my practical work in the DFCS Bootcamp (Atomcamp, Cohort 2). It is a structured record of labs, scripts, research and evidence, covering cybersecurity fundamentals, malware research, Linux administration, network scanning, vulnerability assessment/penetration testing, client-side attacks and privilege escalation, web reconnaissance and web app pentesting, file upload exploitation, session interception/MITM/anonymity, and Python programming.
 
 ---
 
@@ -29,7 +29,8 @@ This repository documents my practical work in the DFCS Bootcamp (Atomcamp, Coho
 | S08 | Client-Side Attacks: Payloads, Privilege Escalation, Career Paths | **Completed** | [View Session](s08-client-side/README.md) |
 | S09 | Recon & Web App Pentesting (Dorking, Subdomains, ZAP vs Burp) | **Completed** | [View Session](s09-recon-and-upload/README.md) |
 | S10 | Recon Workflow & File Upload Exploitation | **Completed** | [View Session](s10-upload-exploitation/README.md) |
-| S11 onwards | To be updated | Upcoming | — |
+| S11 | Session Interception, MITM, Anonymity & the Dark Web | **Completed** | [View Session](s11-session-interception/README.md) |
+| S12 onwards | To be updated | Upcoming | — |
 
 *Progress will be updated as the training continues.*
 
@@ -94,6 +95,14 @@ A defensible ten-step reconnaissance workflow (whois → dig → subdomain enume
 
 [**View Complete S10 Documentation**](s10-upload-exploitation/README.md)
 
+### S11 — Session Interception, MITM, Anonymity & the Dark Web
+
+**Task 1:** a plain-HTTP office LAN captured and filtered with tshark/Wireshark (300+ frames), credentials and a session cookie extracted and replayed from the capture, a cookie-flag audit (missing Secure/HttpOnly/SameSite), and a working ARP-poisoning MITM with `arpspoof`/Ettercap, including why `ip_forward` must be enabled and three layered client-side controls (DAI, HTTPS/HSTS, hardened cookies).
+
+**Task 2:** the host's public IP looked up three ways (bare, geo/ASN-enriched, leak-tested), traffic routed through Tor's SOCKS proxy and compared to a direct request, a `proxychains` leak test showing `nmap -sT` tunnels through Tor while `-sS` leaks around it, a v3 onion service stood up from scratch and verified three ways, and the `tor --verify-config` permission trap (fails as root, succeeds as `debian-tor`).
+
+[**View Complete S11 Documentation**](s11-session-interception/README.md)
+
 ---
 
 ## Repository Structure
@@ -128,10 +137,12 @@ pseb-dfcs-bootcamp/
 │   ├── README.md
 │   ├── day6-homework.docx
 │   ├── workflow/
-│   │   └── my-ten-step-workflow.md
 │   ├── upload/
 │   └── remediation/
-│       └── manager-brief.md
+├── s11-session-interception/
+│   ├── README.md
+│   ├── Assignment_8_Wardet_PSEB-format.pdf
+│   └── figures/
 └── ...
 ```
 
@@ -153,6 +164,8 @@ pseb-dfcs-bootcamp/
 | Exploitation & Payloads | Metasploit Framework, msfvenom, Meterpreter |
 | Recon & OSINT | Google dorking, whois, dig, subfinder, assetfinder, amass, httpx-toolkit, crt.sh, whatweb, katana, ffuf |
 | Web App Testing | OWASP ZAP, Burp Suite Community, DVWA, gobuster |
+| Traffic Interception & MITM | Wireshark/tshark, arpspoof, Ettercap |
+| Anonymity & Dark Web | Tor, proxychains, Tor Browser, onion services |
 | Network Utilities | telnet, ftp, ssh |
 | Programming | Python 3 |
 | Virtualization | VMware |
