@@ -11,7 +11,7 @@ Author: Raja Wardet Wahaj
 
 ## About This Repository
 
-This repository documents my practical work in the DFCS Bootcamp (Atomcamp, Cohort 2). It is a structured record of labs, scripts, research and evidence, covering cybersecurity fundamentals, malware research, Linux administration, network scanning, vulnerability assessment/penetration testing, client-side attacks and privilege escalation, web reconnaissance and web app pentesting, file upload exploitation, session interception/MITM/anonymity, and Python programming.
+This repository documents my practical work in the DFCS Bootcamp (Atomcamp, Cohort 2). It is a structured record of labs, scripts, research and evidence, covering cybersecurity fundamentals, malware research, Linux administration, network scanning, vulnerability assessment/penetration testing, client-side attacks and privilege escalation, web reconnaissance and web app pentesting, file upload exploitation, session interception/MITM/anonymity, social engineering and phishing, SIEM operations, and Python programming.
 
 ---
 
@@ -30,7 +30,8 @@ This repository documents my practical work in the DFCS Bootcamp (Atomcamp, Coho
 | S09 | Recon & Web App Pentesting (Dorking, Subdomains, ZAP vs Burp) | **Completed** | [View Session](s09-recon-and-upload/README.md) |
 | S10 | Recon Workflow & File Upload Exploitation | **Completed** | [View Session](s10-upload-exploitation/README.md) |
 | S11 | Session Interception, MITM, Anonymity & the Dark Web | **Completed** | [View Session](s11-session-interception/README.md) |
-| S12 onwards | To be updated | Upcoming | — |
+| S12 | Social Engineering, Phishing, Location Tracking, Email Spoofing & SIEM | **Completed** | [View Session](s12-social-engineering-siem/README.md) |
+| S13 onwards | To be updated | Upcoming | — |
 
 *Progress will be updated as the training continues.*
 
@@ -103,6 +104,12 @@ A defensible ten-step reconnaissance workflow (whois → dig → subdomain enume
 
 [**View Complete S11 Documentation**](s11-session-interception/README.md)
 
+### S12 — Social Engineering, Phishing, Location Tracking, Email Spoofing & SIEM
+
+Cloned Google's sign-in page with SEToolkit's Credential Harvester and captured a live submission (`Email=admin`, `Passwd=4dm1n@123`), then identified the one cue — the `127.0.0.1` address bar — that gave the clone away. Chained ngrok with Storm-Breaker to turn a denied-geolocation lure into an IP-based location resolution, contrasting that against true GPS-grade accuracy. Spoofed a sender on an external domain through a public fake-mailer, walked through the expected SPF/DKIM/DMARC outcomes, and showed why the Return-Path — not the display name — is the reliable defender signal. Stood up Wazuh, captured FIM alerts for a file's full add/modify/delete lifecycle (rules 554/550/553), pulled a CIS benchmark SCA score of 27%, and wrote the correlation logic that would turn a phishing email and a new-country login into one composite high-severity alert. Closed with a countermeasures brief pairing each finding with the control that stops it and the honest reason organisations usually don't deploy that control.
+
+[**View Complete S12 Documentation**](s12-social-engineering-siem/README.md)
+
 ---
 
 ## Repository Structure
@@ -143,6 +150,13 @@ pseb-dfcs-bootcamp/
 │   ├── README.md
 │   ├── Assignment_8_Wardet_PSEB-format.pdf
 │   └── figures/
+├── s12-social-engineering-siem/
+│   ├── README.md
+│   ├── phishing/
+│   ├── location-tracking/
+│   ├── email-spoof/
+│   ├── siem/
+│   └── countermeasures/
 └── ...
 ```
 
@@ -151,6 +165,7 @@ pseb-dfcs-bootcamp/
 | `Scripts/` | Scripts and commands developed during the session |
 | `README.md` | Session overview, method, findings, conclusion |
 | `evidence/`, `figures/`, `dorks/`, `subdomains/`, `scanners/`, `upload/` | Screenshots, logs, outputs, reports |
+| `phishing/`, `location-tracking/`, `email-spoof/`, `siem/`, `countermeasures/` | S12 evidence screenshots and the standalone countermeasures brief |
 
 ---
 
@@ -166,6 +181,9 @@ pseb-dfcs-bootcamp/
 | Web App Testing | OWASP ZAP, Burp Suite Community, DVWA, gobuster |
 | Traffic Interception & MITM | Wireshark/tshark, arpspoof, Ettercap |
 | Anonymity & Dark Web | Tor, proxychains, Tor Browser, onion services |
+| Social Engineering & Phishing | SEToolkit, Storm-Breaker, ngrok, emkei.cz fake-mailer, mail header analysers |
+| Email Authentication Analysis | SPF, DKIM, DMARC |
+| SIEM & Monitoring | Wazuh (FIM, SCA, log correlation) |
 | Network Utilities | telnet, ftp, ssh |
 | Programming | Python 3 |
 | Virtualization | VMware |
