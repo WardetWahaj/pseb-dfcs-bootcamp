@@ -31,7 +31,8 @@ This repository documents my practical work in the DFCS Bootcamp (Atomcamp, Coho
 | S10 | Recon Workflow & File Upload Exploitation | **Completed** | [View Session](s10-upload-exploitation/README.md) |
 | S11 | Session Interception, MITM, Anonymity & the Dark Web | **Completed** | [View Session](s11-session-interception/README.md) |
 | S12 | Social Engineering, Phishing, Location Tracking, Email Spoofing & SIEM | **Completed** | [View Session](s12-social-engineering-siem/README.md) |
-| S13 onwards | To be updated | Upcoming | — |
+| S13 | Active Directory Penetration Testing (GOAD-Mini: sevenkingdoms.local) | **Completed** | [View Session](s13-ad-pentest/README.md) |
+| S14 onwards | To be updated | Upcoming | — |
 
 *Progress will be updated as the training continues.*
 
@@ -110,6 +111,12 @@ Cloned Google's sign-in page with SEToolkit's Credential Harvester and captured 
 
 [**View Complete S12 Documentation**](s12-social-engineering-siem/README.md)
 
+### S13 — Active Directory Penetration Testing (GOAD-Mini: sevenkingdoms.local)
+
+Grey-box AD assessment of a GOAD-Mini domain controller starting from a single low-privilege credential. Fingerprinted the DC as Windows from its TTL, confirmed SMB null sessions and anonymous LDAP root DSE queries both work, and enumerated all 15 domain users and the Domain Admins group with that one low-privilege account. AS-REP roasted `renly.baratheon` (Kerberos pre-auth disabled) and cracked the hash to `summer` with `rockyou.txt` in a single pass, then pulled `GptTmpl.inf` from SYSVOL to show a weak baseline password policy (complexity disabled, minimum length 5). Confirmed Kerberoasting correctly returns nothing domain-wide (no SPNs registered), then used BloodHound and four hand-written Cypher queries to trace a nested-group ACL abuse chain — `robert.baratheon` → SMALL COUNCIL → DRAGONSTONE → KINGSGUARD → `stannis.baratheon` → full ownership of the KINGSLANDING domain controller — without that user ever being a Domain Admin.
+
+[**View Complete S13 Documentation**](s13-ad-pentest/README.md)
+
 ---
 
 ## Repository Structure
@@ -157,6 +164,14 @@ pseb-dfcs-bootcamp/
 │   ├── email-spoof/
 │   ├── siem/
 │   └── countermeasures/
+├── s13-ad-pentest/
+│   ├── README.md
+│   ├── recon/
+│   ├── enumeration/
+│   ├── asrep-roast/
+│   ├── gpo-policy/
+│   ├── kerberoast-attempt/
+│   └── bloodhound/
 └── ...
 ```
 
@@ -166,6 +181,7 @@ pseb-dfcs-bootcamp/
 | `README.md` | Session overview, method, findings, conclusion |
 | `evidence/`, `figures/`, `dorks/`, `subdomains/`, `scanners/`, `upload/` | Screenshots, logs, outputs, reports |
 | `phishing/`, `location-tracking/`, `email-spoof/`, `siem/`, `countermeasures/` | S12 evidence screenshots and the standalone countermeasures brief |
+| `recon/`, `enumeration/`, `asrep-roast/`, `gpo-policy/`, `kerberoast-attempt/`, `bloodhound/` | S13 evidence screenshots, grouped by AD attack stage |
 
 ---
 
@@ -184,6 +200,7 @@ pseb-dfcs-bootcamp/
 | Social Engineering & Phishing | SEToolkit, Storm-Breaker, ngrok, emkei.cz fake-mailer, mail header analysers |
 | Email Authentication Analysis | SPF, DKIM, DMARC |
 | SIEM & Monitoring | Wazuh (FIM, SCA, log correlation) |
+| Active Directory Pentesting | NetExec (nxc), ldapsearch, Impacket (GetNPUsers, GetUserSPNs), John the Ripper, BloodHound (Cypher queries) |
 | Network Utilities | telnet, ftp, ssh |
 | Programming | Python 3 |
 | Virtualization | VMware |
